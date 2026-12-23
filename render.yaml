@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: taskmaster
+    env: node
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: taskmaster-db
+          property: connectionString
+
+databases:
+  - name: taskmaster-db
+    databaseName: taskmaster
+    user: taskmaster
+    plan: free
